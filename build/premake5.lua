@@ -5,7 +5,7 @@ project "Z80"
     kind "ConsoleApp"
     language "C++"
 	cppdialect "C++23"
-	toolset "clang"
+	toolset "gcc"
 	objdir "../bin/%{cfg.buildcfg}/obj"
     targetdir "../bin/%{cfg.buildcfg}"
 

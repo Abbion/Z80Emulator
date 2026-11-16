@@ -1,7 +1,18 @@
-#include <print>
+#include "program_reader.h"
+#include "utils.h"
 
-int main()
+int main(int argc, char *argv[])
 {
-    std::println("Hello world!");
+	const auto emulatorArguments = ParseMainArguments(argc, argv);
+	const auto emulatorSettings = CreateEmulatorSettingsFromMainArguments(emulatorArguments);
+
+ 	if (!emulatorSettings.has_value())
+	{
+		std::println("{}", emulatorSettings.error());
+		return -1;
+	}
+
+	std::println("Success");
+	
     return 0;
 }
